@@ -5,48 +5,48 @@ JavaScript/TypeScript SDK for Nexacon API - Authentication, Messaging, Calls, an
 ## Installation
 
 ```bash
-npm install @nexacon/sdk
+npm install nexacon-sdk
 # or
-yarn add @nexacon/sdk
+yarn add nexacon-sdk
 # or
-pnpm add @nexacon/sdk
+pnpm add nexacon-sdk
 ```
 
 ## Quick Start
 
 ```typescript
-import { NexaconClient } from '@nexacon/sdk';
+import { NexaconClient } from "nexacon-sdk";
 
 // Initialize client
 const client = new NexaconClient({
-  apiKey: 'your_api_key',
-  secretKey: 'your_secret_key',
-  baseUrl: 'https://nxservice.quantumvision-tech.com/api/v1.0'
+  apiKey: "your_api_key",
+  secretKey: "your_secret_key",
+  baseUrl: "https://nxservice.quantumvision-tech.com/api/v1.0",
 });
 
 // Authenticate user
 const token = await client.auth.login({
-  username: 'user@example.com',
-  password: 'password'
+  username: "user@example.com",
+  password: "password",
 });
 
 // Send message
 await client.messaging.send({
-  to: '+255788811191',
-  message: 'Hello!'
+  to: "+255788811191",
+  message: "Hello!",
 });
 
 // Initiate call
 const call = await client.calls.initiateCall({
-  to: '+255788811191',
-  callType: 'video',
-  room: 'my-room'
+  to: "+255788811191",
+  callType: "video",
+  room: "my-room",
 });
 
 // Register device for push notifications
 await client.devices.register({
-  fcmToken: 'device_fcm_token',
-  platform: 'android'
+  fcmToken: "device_fcm_token",
+  platform: "android",
 });
 ```
 
